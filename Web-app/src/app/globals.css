@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --foreground: #F8FAFC;
+  --success: #10B981; /* Emerald */
+  --warning: #F59E0B; /* Amber */
+  --danger: #EF4444;  /* Red */
+}
+
+/* Sleek Enterprise: Deep Blue */
+.theme-deep-blue {
+  --background: #0B101E;
+  --card: #151D2F;
+  --card-border: #1E293B;
+  --accent: #0EA5E9; /* Cyan */
+}
+
+/* Carbon Style: Dark Grey */
+.theme-dark-grey {
+  --background: #121212;
+  --card: #1C1C1E;
+  --card-border: #2C2C2E;
+  --accent: #A855F7; /* Purple */
+}
+
+/* Clean Style: Emerald Green */
+.theme-emerald {
+  --background: #05120E;
+  --card: #0A211B;
+  --card-border: #13382E;
+  --accent: #10B981; /* Emerald */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(21, 29, 47, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Pulse animation for balancing */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px 0px var(--accent); }
+  50% { box-shadow: 0 0 20px 4px var(--accent); }
+}
+
+.balancing-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-color: var(--accent);
+}
